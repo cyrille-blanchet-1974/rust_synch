@@ -24,7 +24,6 @@ pub struct Paramcli
     pub verbose: bool,
     pub crypt: bool,
     pub ignore_err: bool,
-    pub config: String,
     pub ignore_date_diff: bool,
 }
 
@@ -128,7 +127,6 @@ impl Paramcli {
             verbose: ver,
             crypt: cry,
             ignore_err: ign,
-            config: conf,
             ignore_date_diff: igndate,
         }
     }

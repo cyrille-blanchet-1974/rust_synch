@@ -15,14 +15,14 @@ impl Readconf {
         let mut dst = Vec::new();
         let mut exc = Vec::new();
 
-        let input = File::open(&ficconf);
+        let input = File::open(ficconf);
         match input {
             Err(e) => {
                 println!("Error reading conf file {} => {}", &ficconf, e);
             }
             Ok(f) => {
                 let buffered = BufReader::new(f);
-                for l in buffered.lines().flatten() {
+                for l in buffered.lines().map_while(Result::ok) {
                     //if let Ok(l) = line {
                     let res = get_val(&l);
                     if l.to_lowercase().starts_with("source=") {

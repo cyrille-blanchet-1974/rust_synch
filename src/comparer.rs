@@ -285,7 +285,6 @@ fn start_thread_comp(
     to_logger: Sender<String>,
     to_progress: Sender<Action>,
 ) -> JoinHandle<()> {
-    let plus = plus;
     let name = if plus { COMPP } else { COMPM };
     let cmp = Comparer::new(name.to_string(), opt, to_script, to_logger);
     spawn(move || {

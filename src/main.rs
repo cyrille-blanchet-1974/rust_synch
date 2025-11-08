@@ -36,9 +36,8 @@ use std::sync::mpsc::channel;
  * 1 thread to find what no longer exists in source so it must be deleted from destination
  * and 1 las thread that write the commands in a output file
  * see behind a schematic of the threads
- */
-
-/**schamtic: text are threads   and  lines are chanels
+ *
+ * schematic: text are threads   and  lines are chanels
  *      read_src         read_dst
  *              \         /
  *               \       /           
@@ -58,10 +57,6 @@ use std::sync::mpsc::channel;
  *                  \ /
  *               write output
  *
- */
-
-/**
- * entry point of app
  */
 fn main() {
     println!("synch 1.1.0 (2021)");

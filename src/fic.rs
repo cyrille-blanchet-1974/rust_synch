@@ -27,19 +27,17 @@ impl Fic {
     pub fn new(path: &Path) -> Fic {
         let modify: SystemTime; //last modification date of the file
         let len: u64; //length of the file
-        let name: OsString; //name of the file
         let modify_second: i64; //modify in seconds
         let mut forbidden = false;
-        match (*path).file_name() {
+        //name of the file
+        let name: OsString = match (*path).file_name() {
             None => {
                 //should only fail if path is a folder and not a file...
                 println!("This error should only appear while developping !!! {:?} is a folder and not a file!",path);
                 std::process::exit(-2);
             }
-            Some(nam) => {
-                name = nam.to_os_string();
-            }
-        }
+            Some(nam) => nam.to_os_string(),
+        };
         //read file infos
         match path.metadata() {
             Err(err) => {
