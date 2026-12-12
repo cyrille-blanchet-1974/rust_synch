@@ -18,7 +18,7 @@ impl Readconf {
         let input = File::open(ficconf);
         match input {
             Err(e) => {
-                println!("Error reading conf file {} => {}", &ficconf, e);
+                println!("Error reading conf file {} => {}", ficconf, e);
             }
             Ok(f) => {
                 let buffered = BufReader::new(f);
@@ -37,7 +37,7 @@ impl Readconf {
             }
         }
         if src.len() != dst.len() {
-            panic!("Incorrect Configuration file {}", &ficconf);
+            panic!("Incorrect Configuration file {}", ficconf);
         }
 
         Readconf {

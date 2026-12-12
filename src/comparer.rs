@@ -41,13 +41,13 @@ impl Comparer {
 
     pub fn gen_copy(&self, src: &Fold, dst: &Fold) {
         self.logger
-            .verbose(format!("Compare to find new/modify from {:?}", &src.name));
+            .verbose(format!("Compare to find new/modify from {:?}", src.name));
         let racine_src = Path::new(&src.name);
         let racine_dst = Path::new(&dst.name);
         let start = SystemTime::now();
         self.gen_copy_recurse(src, dst, racine_src, racine_dst);
         self.logger.timed(
-            format!("Finished finding copies from {:?}", &src.name),
+            format!("Finished finding copies from {:?}", src.name),
             start,
         );
     }
@@ -55,14 +55,14 @@ impl Comparer {
     pub fn gen_remove(&self, src: &Fold, dst: &Fold) {
         self.logger.verbose(format!(
             "Compare to find what to remove from {:?}",
-            &dst.name
+            dst.name
         ));
         let racine_src = Path::new(&src.name);
         let racine_dst = Path::new(&dst.name);
         let start = SystemTime::now();
         self.gen_remove_recurse(src, dst, racine_src, racine_dst);
         self.logger.timed(
-            format!("finished finding what to deletes from {:?}", &dst.name),
+            format!("finished finding what to deletes from {:?}", dst.name),
             start,
         );
     }
@@ -74,15 +74,13 @@ impl Comparer {
         for (key_src, val_src) in src.folds.iter() {
             if val_src.forbidden {
                 if !self.ignore_err {
-                    self.logger.terminating(
-                        format!("{:?}\\{:?} is forbidden", &racine_src, &key_src),
-                        -1,
-                    );
+                    self.logger
+                        .terminating(format!("{:?}\\{:?} is forbidden", racine_src, key_src), -1);
                 } else {
                     //src forder is not accessible. Should ignore it
                     self.logger.warning(format!(
                         "{:?}\\{:?} is forbidden -> ignoring",
-                        &racine_src, &key_src
+                        racine_src, key_src
                     ));
                 }
                 continue;
@@ -98,14 +96,14 @@ impl Comparer {
                     if val_dst.forbidden {
                         if !self.ignore_err {
                             self.logger.terminating(
-                                format!("{:?}\\{:?} is forbidden", &racine_src, &key_src),
+                                format!("{:?}\\{:?} is forbidden", racine_src, key_src),
                                 -1,
                             );
                         } else {
                             //dst fold is not accessible. Should ignore it
                             self.logger.warning(format!(
                                 "{:?}\\{:?} is forbidden -> ignoring",
-                                &racine_dst, &key_src
+                                racine_dst, key_src
                             ));
                         }
                         continue;
@@ -179,15 +177,13 @@ impl Comparer {
         for (key_dst, val_dst) in dst.folds.iter() {
             if val_dst.forbidden {
                 if !self.ignore_err {
-                    self.logger.terminating(
-                        format!("{:?}\\{:?} is forbidden", &racine_dst, &key_dst),
-                        -1,
-                    );
+                    self.logger
+                        .terminating(format!("{:?}\\{:?} is forbidden", racine_dst, key_dst), -1);
                 } else {
                     //dst fold is not accessible. Should ignore it
                     self.logger.warning(format!(
                         "{:?}\\{:?} is forbidden -> ignoring",
-                        &racine_dst, &key_dst
+                        racine_dst, key_dst
                     ));
                 }
                 continue;
@@ -203,14 +199,14 @@ impl Comparer {
                     if val_src.forbidden {
                         if !self.ignore_err {
                             self.logger.terminating(
-                                format!("{:?}\\{:?} is forbidden", &racine_src, &key_dst),
+                                format!("{:?}\\{:?} is forbidden", racine_src, key_dst),
                                 -1,
                             );
                         } else {
                             //src forder is not accessible. Should ignore it
                             self.logger.warning(format!(
                                 "{:?}\\{:?} is forbidden -> ignoring",
-                                &racine_src, &key_dst
+                                racine_src, key_dst
                             ));
                         }
                         continue;
@@ -300,14 +296,14 @@ fn start_thread_comp(
                 cmp.gen_remove(&s, &d);
             }
             nb_comp += 1;
-            tps += cmp.logger.timed(format!("Finished one {}", &name), start);
+            tps += cmp.logger.timed(format!("Finished one {}", name), start);
             if to_progress.send(Action::Compare).is_err() {
                 cmp.logger.error("error sending to progress".to_string());
                 return;
             }
         }
         cmp.logger.dual_timed(
-            format!("Finished all {} ({})", &name, nb_comp),
+            format!("Finished all {} ({})", name, nb_comp),
             tps,
             start_elapse,
         );

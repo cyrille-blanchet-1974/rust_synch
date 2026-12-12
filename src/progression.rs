@@ -45,9 +45,9 @@ impl Progression {
 }
 
 /**
-* start progression thread
-*
-*/
+ * start progression thread
+ *
+ */
 pub fn start_thread_progress(from_all: Receiver<Action>, nb_src: usize) -> JoinHandle<()> {
     spawn(move || {
         let mut p = Progression::new(nb_src);

@@ -109,8 +109,8 @@ impl Logger {
 }
 
 /**
-* start logger thread*
-*/
+ * start logger thread*
+ */
 pub fn start_thread_logger(from_all: Receiver<String>, output: PathBuf) -> JoinHandle<()> {
     spawn(move || {
         let mut writer: Box<dyn Writing>;

@@ -15,7 +15,7 @@ use std::time::{Duration, SystemTime};
  * when a source and a destination data is receive we create a tuple and send it to the 2 MPSC chanels to compare threads
  * the data comes from a receiver part of chanel (first arg)
  * the second and third arguments are the sender part of two MPSC chanels that goes to comparison threads
-*/
+ */
 pub fn start_thread_joiner(
     from_read: Receiver<(Place, Fold)>,
     to_comp_p: Sender<(Arc<Fold>, Arc<Fold>)>,

@@ -181,11 +181,11 @@ pub fn start_script() -> (String, String) {
 }
 
 /**
-* start output thread
-* we open/create the destination file
-* for each command receive from the chanel we write in output
-*
-*/
+ * start output thread
+ * we open/create the destination file
+ * for each command receive from the chanel we write in output
+ *
+ */
 pub fn start_thread_scriptgen(
     from_comp: Receiver<Command>,
     output: PathBuf,

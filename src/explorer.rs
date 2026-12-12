@@ -34,7 +34,7 @@ impl Explorer {
     }
 
     pub fn run(&mut self, dir: &Path) -> Fold {
-        self.logger.verbose(format!("Reading Folder: {:?} ", &dir));
+        self.logger.verbose(format!("Reading Folder: {:?} ", dir));
         self.folder_forbidden_count = 0;
         self.file_forbidden_count = 0;
         let start = SystemTime::now();
@@ -160,7 +160,7 @@ fn start_thread_read(
         let mut tps = Duration::new(0, 0);
         //number of item receive from chanel
         let mut nb = 0;
-        logger.log(format!("{} folders to read", &data.len()));
+        logger.log(format!("{} folders to read", data.len()));
         //iterate on sources
         for d in data {
             let s = match d.to_str() {
@@ -199,7 +199,7 @@ fn start_thread_read(
  * the sender part of the chanel is the first argument and receive a tuple containing the type (source or destination)
  * and the full contain of one source (folders and files)
  * the second parameter is a list of source to read
-*/
+ */
 pub fn start_thread_read_src(
     to_join: Sender<(Place, Fold)>,
     data: Vec<PathBuf>,
@@ -215,7 +215,7 @@ pub fn start_thread_read_src(
  * the sender part of the chanel is the first argument and receive a tuple containing the type (source or destination)
  * and the full contain of one destination (folders and files)
  * the second parameter is a list of destinations to read
-*/
+ */
 pub fn start_thread_read_dst(
     to_join: Sender<(Place, Fold)>,
     data: Vec<PathBuf>,

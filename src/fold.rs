@@ -84,7 +84,7 @@ pub fn to_lower(name: &OsString) -> OsString {
             OsString::from(a)
         }
         Err(a) => {
-            println!("Error  appears while converting {:?} to uppercase. File/folder may contain non unicode characters!",&name);
+            println!("Error  appears while converting {:?} to uppercase. File/folder may contain non unicode characters!",name);
             //original osstring return if error
             a
         }
